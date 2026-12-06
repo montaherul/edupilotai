@@ -1033,3 +1033,71 @@ def ensure_default_admin() -> None:
                 set_admin_password(env_pw)
     except Exception as exc:  # noqa: BLE001
         logger.exception("Could not ensure default admin: %s", exc)
+
+
+def ensure_profiles_table() -> None:
+    init_platform_db()
+    with compat_connect() as conn:
+        with conn:
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS profiles (
+                       id TEXT PRIMARY KEY,
+                       auth_user_id TEXT NOT NULL UNIQUE,
+                       email TEXT NOT NULL DEFAULT '',
+                       display_name TEXT NOT NULL DEFAULT '',
+                       role TEXT NOT NULL DEFAULT 'student',
+                       created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                   )"""
+            )
+            cols = table_columns(conn, "students")
+            if "profile_id" not in cols:
+                try:
+                    conn.execute("ALTER TABLE students ADD COLUMN profile_id TEXT NOT NULL DEFAULT ''")
+                except Exception:
+                    pass
+            if "auth_user_id" not in cols:
+                try:
+                    conn.execute("ALTER TABLE students ADD COLUMN auth_user_id TEXT NOT NULL DEFAULT ''")
+                except Exception:
+                    pass
+
+
+def get_or_create_profile(auth_user_id: str, email: str = "", display_name: str = "") -> dict[str, Any]:
+    ensure_profiles_table()
+    uid = str(auth_user_id or "").strip()
+    if not uid:
+        raise ValueError("Missing auth user id.")
+    with compat_connect() as conn:
+        with conn:
+            row = conn.execute("SELECT * FROM profiles WHERE auth_user_id = ?", (uid,)).fetchone()
+            if row:
+                # keep display_name/email fresh if provided
+                if email or display_name:
+                    conn.execute(
+                        "UPDATE profiles SET email = COALESCE(NULLIF(?,''), email), display_name = COALESCE(NULLIF(?,''), display_name) WHERE auth_user_id = ?",
+                        (str(email or "").strip().lower(), str(display_name or "").strip(), uid),
+                    )
+                    row = conn.execute("SELECT * FROM profiles WHERE auth_user_id = ?", (uid,)).fetchone()
+                return dict(row)
+            pid = "p_" + uid.replace("-", "")[:24]
+            name = str(display_name or "").strip() or str(email or "").split("@")[0] or "Student"
+            import os
+            admin_email = str(os.getenv("ADMIN_EMAIL", "")).strip().lower()
+            role = "admin" if admin_email and str(email or "").strip().lower() == admin_email else "student"
+            conn.execute(
+                "INSERT INTO profiles (id, auth_user_id, email, display_name, role) VALUES (?, ?, ?, ?, ?)",
+                (pid, uid, str(email or "").strip().lower(), name, role),
+            )
+            row = conn.execute("SELECT * FROM profiles WHERE auth_user_id = ?", (uid,)).fetchone()
+            return dict(row) if row else {"id": pid, "auth_user_id": uid, "email": email, "display_name": name, "role": "student"}
+
+
+def get_profile_by_auth_user(auth_user_id: str) -> dict[str, Any] | None:
+    ensure_profiles_table()
+    uid = str(auth_user_id or "").strip()
+    if not uid:
+        return None
+    with compat_connect() as conn:
+        with conn:
+            row = conn.execute("SELECT * FROM profiles WHERE auth_user_id = ?", (uid,)).fetchone()
+            return dict(row) if row else None

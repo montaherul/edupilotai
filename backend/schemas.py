@@ -13,6 +13,10 @@ class HealthResponse(BaseModel):
 
 class SessionRequest(BaseModel):
     name: str = Field(min_length=1)
+    email: str | None = None
+    profile_id: str | None = None
+    auth_user_id: str | None = None
+    display_name: str | None = None
 
 
 class MasteryOut(BaseModel):
@@ -26,6 +30,8 @@ class SessionResponse(BaseModel):
     name: str
     topics: list[str]
     mastery: dict[str, MasteryOut]
+    profile_id: str | None = None
+    role: str | None = None
 
 
 class TopicOut(BaseModel):

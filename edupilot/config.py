@@ -16,9 +16,10 @@ load_dotenv()
 
 # --- Paths -------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DB_PATH = PROJECT_ROOT / "edupilot.db"
 TOPICS_PATH = PROJECT_ROOT / "data" / "topics.json"
 
-# Database: Postgres/Supabase URL.
+# Database: Postgres/Supabase URL (preferred). Empty = local SQLite (tests/dev fallback).
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
 # --- Language models ---------------------------------------------------
@@ -79,3 +80,8 @@ def find_topic(name: str) -> dict[str, Any] | None:
         if topic["name"] == name:
             return topic
     return None
+
+# Supabase Auth (frontend uses ANON key; backend uses URL/ANON key for profile verification if needed)
+SUPABASE_URL = os.getenv('SUPABASE_URL', '').strip()
+SUPABASE_ANON_KEY = os.getenv('SUPABASE_ANON_KEY', '').strip()
+SUPABASE_PUBLISHABLE_KEY = os.getenv('SUPABASE_PUBLISHABLE_KEY', '').strip()

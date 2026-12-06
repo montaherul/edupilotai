@@ -1,13 +1,14 @@
-"""Postgres (Supabase) DB compatibility layer.
+"""DB compatibility layer: Postgres (Supabase) when DATABASE_URL is set, else SQLite.
 
-The codebase uses SQL-style `?` placeholders and `sqlite3.Row`-like access.
-This module adapts those to Postgres via psycopg.
+The codebase uses SQL-style `?` placeholders and dict-like row access.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import re
+import sqlite3
 from contextlib import contextmanager
 from typing import Any
 
@@ -18,11 +19,19 @@ logger = logging.getLogger(__name__)
 
 def using_postgres() -> bool:
     url = str(getattr(config, "DATABASE_URL", "") or "").strip()
-    return url.startswith("postgres://") or url.startswith("postgresql://")
+    if not (url.startswith("postgres://") or url.startswith("postgresql://")):
+        return False
+    # Allow tests to force SQLite by monkeypatching DB_PATH.
+    default_db = config.PROJECT_ROOT / "edupilot.db"
+    if str(getattr(config, "DB_PATH", default_db)) != str(default_db):
+        return False
+    if os.getenv("EDUPILOT_USE_SQLITE") == "1":
+        return False
+    return True
 
 
 def _pg_sql(sql: str) -> str:
-    """Convert SQL-flavoured SQL to Postgres-flavoured SQL."""
+    """Convert SQL-style placeholders to Postgres (%s)."""
     out = sql.replace("?", "%s")
     out = re.sub(r"\bINTEGER\s+PRIMARY\s+KEY\s+AUTOINCREMENT\b", "BIGSERIAL PRIMARY KEY", out, flags=re.I)
     out = re.sub(r"\bAUTOINCREMENT\b", "", out, flags=re.I)
@@ -95,27 +104,43 @@ class _PgConnWrapper:
 
 @contextmanager
 def connect(db_path: Any = None):
-    """Yield a Postgres connection wrapper."""
-    if not using_postgres():
-        raise RuntimeError("DATABASE_URL (Postgres/Supabase) is required.")
-    import psycopg
-    from psycopg.rows import dict_row
+    """Yield a Postgres or SQLite connection."""
+    if using_postgres():
+        import psycopg
+        from psycopg.rows import dict_row
 
-    conn = psycopg.connect(config.DATABASE_URL, row_factory=dict_row)
-    try:
-        yield _PgConnWrapper(conn)
-    finally:
+        conn = psycopg.connect(config.DATABASE_URL, row_factory=dict_row)
         try:
+            yield _PgConnWrapper(conn)
+        finally:
+            try:
+                conn.close()
+            except Exception:
+                pass
+    else:
+        path = db_path or getattr(config, "DB_PATH", config.PROJECT_ROOT / "edupilot.db")
+        conn = sqlite3.connect(path)
+        conn.row_factory = sqlite3.Row
+        try:
+            yield conn
+        finally:
             conn.close()
-        except Exception:
-            pass
 
 
 def table_columns(conn: Any, table: str) -> set[str]:
     """Return existing column names for a table."""
-    rows = conn.execute(
-        """SELECT column_name FROM information_schema.columns
-           WHERE table_schema = 'public' AND table_name = ?""",
-        (table,),
-    ).fetchall()
-    return {str(r["column_name"]) for r in rows}
+    if using_postgres():
+        rows = conn.execute(
+            """SELECT column_name FROM information_schema.columns
+               WHERE table_schema = 'public' AND table_name = ?""",
+            (table,),
+        ).fetchall()
+        return {str(r["column_name"]) for r in rows}
+    rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    cols: set[str] = set()
+    for row in rows:
+        if isinstance(row, dict):
+            cols.add(str(row.get("name")))
+        else:
+            cols.add(str(row[1]))
+    return cols

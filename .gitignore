@@ -34,3 +34,9 @@ Thumbs.db
 
 # Streamlit secrets (keep config)
 .streamlit/secrets.toml
+
+# Local logs
+streamlit_out.txt
+streamlit_err.txt
+uvicorn_out.txt
+uvicorn_err.txt

@@ -12,6 +12,7 @@ import uuid
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 from backend.schemas import (
     BengaliRequest,
@@ -44,6 +45,8 @@ from edupilot.mistakes import notebook_entries
 
 logger = logging.getLogger(__name__)
 app = FastAPI(title="EduPilot AI Backend", version="1.0.0")
+
+_GENERIC_DETAIL = "The backend could not complete that request. Please try again."
 
 
 # No blocking startup init: routes/services initialise lazily on first use.
@@ -193,14 +196,100 @@ def topics() -> list[TopicOut]:
     return [TopicOut.model_validate(item) for item in graph.get_topics()]
 
 
+def _resolve_profile(payload: SessionRequest):
+    auth_user_id = str(getattr(payload, "auth_user_id", None) or "").strip()
+    profile_id = str(getattr(payload, "profile_id", None) or "").strip()
+    email = str(getattr(payload, "email", None) or "").strip().lower()
+    display_name = str(getattr(payload, "display_name", None) or payload.name or "").strip()
+    if not auth_user_id and not profile_id:
+        return None
+    try:
+        from edupilot import platform_db as _pdb
+        if auth_user_id:
+            return _pdb.get_or_create_profile(auth_user_id, email=email, display_name=display_name)
+        return None
+    except Exception:
+        logger.exception("Could not resolve profile")
+        return None
+
+
+
+class ProfileRequest(BaseModel):
+    auth_user_id: str = Field(min_length=1)
+    email: str = ""
+    display_name: str = ""
+
+
+class ProfileResponse(BaseModel):
+    profile_id: str
+    auth_user_id: str
+    email: str = ""
+    display_name: str = ""
+    role: str = "student"
+    student_id: str = ""
+    name: str = ""
+
+
+@app.post("/auth/profile", response_model=ProfileResponse)
+def auth_profile(payload: ProfileRequest) -> ProfileResponse:
+    try:
+        from edupilot import platform_db as _pdb
+        profile = _pdb.get_or_create_profile(payload.auth_user_id, email=payload.email, display_name=payload.display_name)
+    except Exception as exc:
+        logger.exception("Profile creation failed")
+        raise HTTPException(status_code=500, detail=_GENERIC_DETAIL) from exc
+    display_name = str(profile.get("display_name") or payload.display_name or payload.email.split("@")[0] or "Student")
+    student_id, name = _ensure_student(display_name)
+    try:
+        from edupilot import platform_db as _pdb
+        _pdb.ensure_profiles_table()
+        with _pdb.compat_connect() as conn:
+            with conn:
+                cols = _pdb.table_columns(conn, "students")
+                if "profile_id" in cols:
+                    conn.execute(
+                        "UPDATE students SET profile_id = ?, auth_user_id = COALESCE(NULLIF(?,''), auth_user_id) WHERE id = ?",
+                        (str(profile.get("id") or ""), str(profile.get("auth_user_id") or ""), student_id),
+                    )
+    except Exception:
+        logger.exception("Could not link student profile")
+    return ProfileResponse(
+        profile_id=str(profile.get("id") or ""),
+        auth_user_id=str(profile.get("auth_user_id") or ""),
+        email=str(profile.get("email") or payload.email or ""),
+        display_name=display_name,
+        role=str(profile.get("role") or "student"),
+        student_id=student_id,
+        name=name,
+    )
+
 @app.post("/session", response_model=SessionResponse)
 def create_session(payload: SessionRequest) -> SessionResponse:
-    student_id, name = _ensure_student(payload.name)
+    profile = _resolve_profile(payload)
+    name = str(payload.name or (profile or {}).get("display_name") or "Student").strip()
+    student_id, name = _ensure_student(name)
+    # Link student to profile when available.
+    try:
+        if profile:
+            from edupilot import platform_db as _pdb
+            _pdb.ensure_profiles_table()
+            with _pdb.compat_connect() as conn:
+                with conn:
+                    cols = _pdb.table_columns(conn, "students")
+                    if "profile_id" in cols:
+                        conn.execute(
+                            "UPDATE students SET profile_id = ?, auth_user_id = COALESCE(NULLIF(?,''), auth_user_id) WHERE id = ?",
+                            (str(profile.get("id") or ""), str(profile.get("auth_user_id") or ""), student_id),
+                        )
+    except Exception:
+        logger.exception("Could not link student profile")
     return SessionResponse(
         student_id=student_id,
         name=name,
         topics=config.topic_names(),
         mastery=_mastery_payload(student_id),
+        profile_id=str((profile or {}).get("id") or "") or None,
+        role=str((profile or {}).get("role") or "student") if profile else None,
     )
 
 

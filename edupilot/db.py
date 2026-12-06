@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import re
 from contextlib import closing
 
@@ -15,6 +16,8 @@ from . import config
 from .db_compat import connect, table_columns, using_postgres
 
 logger = logging.getLogger(__name__)
+_INIT_DB_DONE = False
+_INIT_DB_LOCK = threading.Lock()
 
 
 def _slug(name: str) -> str:
@@ -24,6 +27,9 @@ def _slug(name: str) -> str:
 
 def init_db() -> None:
     """Create all tables and mirror topics.json into the topics table."""
+    global _INIT_DB_DONE
+    if _INIT_DB_DONE:
+        return
     try:
         with connect() as conn:
             with conn:

@@ -54,7 +54,19 @@ def _ensure_init() -> None:
     if _INIT_DONE:
         return
     _INIT_DONE = True
-    # Platform data is already seeded/migrated; avoid blocking requests on slow remote DB init.
+    try:
+        from edupilot.db_compat import using_postgres
+        from edupilot import platform_service
+        # Always init in local/test mode; best effort in Postgres.
+        if not using_postgres():
+            platform_service.init_platform()
+        else:
+            try:
+                platform_service.init_platform()
+            except Exception:
+                logger.exception("Platform init failed")
+    except Exception:
+        logger.exception("Platform init failed")
 
 
 
@@ -70,6 +82,10 @@ def _platform_service():
 
 def _unauthorized(detail: str = "Admin authentication required.") -> HTTPException:
     return HTTPException(status_code=401, detail=detail)
+
+
+def _bad(detail: str = "Bad request.") -> HTTPException:
+    return HTTPException(status_code=400, detail=detail)
 
 
 def _not_found(detail: str = "Resource not found.") -> HTTPException:
@@ -95,7 +111,18 @@ def _extract_admin_token(request: Request) -> str:
 
 def _is_admin(request: Request) -> bool:
     token = _extract_admin_token(request)
-    return bool(token and token in _ADMIN_TOKENS)
+    if token and token in _ADMIN_TOKENS:
+        return True
+    # Supabase-authenticated admin profile (frontend sends X-Auth-User-Id).
+    auth_user_id = str(request.headers.get("x-auth-user-id") or "").strip()
+    if auth_user_id:
+        try:
+            db = _platform_db()
+            prof = db.get_profile_by_auth_user(auth_user_id)
+            return bool(prof and str(prof.get("role") or "").lower() == "admin")
+        except Exception:
+            return False
+    return False
 
 
 def _require_admin(request: Request) -> None:
