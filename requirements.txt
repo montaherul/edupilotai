@@ -1,0 +1,16 @@
+langgraph
+langchain
+langchain-google-genai
+langchain-groq
+chromadb
+fastapi
+uvicorn
+streamlit
+httpx
+requests
+python-dotenv
+pydantic
+pytest
+
+psycopg[binary]>=3.1
+python-dotenv>=1.0

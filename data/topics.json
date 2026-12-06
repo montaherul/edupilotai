@@ -1,0 +1,261 @@
+{
+  "subject": "Python Programming Basics",
+  "topics": [
+    {
+      "name": "Variables and Data Types",
+      "prerequisites": [],
+      "explanation": "A variable is a name attached to a value. You create one with a single = and Python works out the type for you, so there is no declaration step. The four types you meet first are int (whole numbers like 7), float (numbers with a decimal point like 3.5), str (text in quotes, like \"hello\") and bool (True or False). Use type(x) to ask Python what type a value has, and int(x) or str(x) to convert between types when the conversion makes sense.",
+      "bengali_explanation": "ভেরিয়েবল হলো একটি নাম যার সাথে মান সংরক্ষিত থাকে। একটিমাত্র = দিয়ে মান বরাদ্দ করা হয়, আর Python নিজেই টাইপ চিনে নেয়। int, float, str এবং bool হলো প্রধান টাইপ। type(x) দিয়ে টাইপ দেখা যায় এবং int(x) বা str(x) দিয়ে টাইপ রূপান্তর করা যায়।",
+      "examples": [
+        "name = \"Ada\"\nage = 20\nprint(name, age)          # Ada 20\nprint(type(age))          # <class 'int'>",
+        "score = \"95\"\nprint(type(score))        # <class 'str'>\nscore = int(score)        # turn text into a number\nprint(score + 5)          # 100"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Which line creates a variable named count with the integer 3?",
+          "options": [
+            "count == 3",
+            "count = 3",
+            "int count = 3",
+            "var count = 3"
+          ],
+          "correct_index": 1,
+          "explanation": "A single = assigns a value to a name. == compares two values, and Python has no int or var keyword for declaring variables.",
+          "difficulty": "easy"
+        },
+        {
+          "question": "What does type(3.5) return?",
+          "options": [
+            "<class 'int'>",
+            "<class 'str'>",
+            "<class 'float'>",
+            "<class 'bool'>"
+          ],
+          "correct_index": 2,
+          "explanation": "A number with a decimal point is stored as a float in Python.",
+          "difficulty": "medium"
+        },
+        {
+          "question": "What happens when you run x = \"4\"; print(x + 1)?",
+          "options": [
+            "5",
+            "41",
+            "\"41\"",
+            "An error"
+          ],
+          "correct_index": 3,
+          "explanation": "You cannot add a str and an int in Python. Convert the text first with int(x), then add.",
+          "difficulty": "hard"
+        }
+      ],
+      "common_mistake": "Using == when you mean to assign, or adding a str to an int without converting one of them first."
+    },
+    {
+      "name": "Conditionals (if/else)",
+      "prerequisites": [
+        "Variables and Data Types"
+      ],
+      "explanation": "A conditional lets a program choose between paths. The if branch runs when its condition is True, elif checks another possibility, and else catches everything that is left. Conditions use comparison operators such as ==, !=, > and <, and can be combined with and, or and not. Indentation is the syntax that marks which lines belong to which branch, so keep it consistent.",
+      "bengali_explanation": "কন্ডিশনাল দিয়ে প্রোগ্রাম সিদ্ধান্ত নেয়। if-এর শর্ত সত্য হলে সেই ব্লক চলে, elif অন্য সম্ভাবনা যাচাই করে, আর else বাকি সব ক্ষেত্রে চলে। ==, !=, > এবং < দিয়ে তুলনা করা হয়। ইন্ডেন্টেশন দেখায় কোন লাইন কোন ব্লকের অন্তর্ভুক্ত, তাই একই রাখা জরুরি।",
+      "examples": [
+        "score = 72\nif score >= 60:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")\n# Pass",
+        "temp = 30\nif temp > 35:\n    print(\"Hot\")\nelif temp > 25:\n    print(\"Warm\")\nelse:\n    print(\"Cool\")\n# Warm"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Which operator checks whether two values are equal?",
+          "options": [
+            "=",
+            "==",
+            "=>",
+            "equals"
+          ],
+          "correct_index": 1,
+          "explanation": "== compares values for equality. A single = assigns a value to a variable.",
+          "difficulty": "easy"
+        },
+        {
+          "question": "What does this print: x = 5; if x > 10: print(\"big\") else: print(\"small\")?",
+          "options": [
+            "big",
+            "small",
+            "nothing",
+            "An error"
+          ],
+          "correct_index": 1,
+          "explanation": "5 > 10 is False, so Python skips the if block and runs the else block.",
+          "difficulty": "medium"
+        },
+        {
+          "question": "When does an else block run?",
+          "options": [
+            "When the condition above it is True",
+            "When the condition above it is False",
+            "Only when there is no if block",
+            "Only when the program has no indentation"
+          ],
+          "correct_index": 1,
+          "explanation": "else is the fallback path: it runs exactly when the matching if condition was False.",
+          "difficulty": "hard"
+        }
+      ],
+      "common_mistake": "Forgetting the colon after the condition, or mixing up = (assign) with == (compare)."
+    },
+    {
+      "name": "Loops (for/while)",
+      "prerequisites": [
+        "Variables and Data Types",
+        "Conditionals (if/else)"
+      ],
+      "explanation": "Loops repeat work. A for loop walks over a sequence such as a list or a range: for i in range(3) runs the body with i equal to 0, then 1, then 2. A while loop continues while its condition is True, so the body must change something in that condition or the loop will never finish. As with if, indentation defines the loop body.",
+      "bengali_explanation": "লুপ একই কাজ বারবার করে। for লুপ তালিকা বা range()-এর ওপর চলে; range(3) দেয় ০, ১ এবং ২। while লুপ শর্ত সত্য থাকা পর্যন্ত চলে, তাই ব্লকের ভেতরে শর্ত পরিবর্তন করতে হয়—না হলে লুপ কখনো থামবে না। if-এর মতোই ইন্ডেন্টেশন লুপের বডি নির্ধারণ করে।",
+      "examples": [
+        "for i in range(3):\n    print(i)\n# 0\n# 1\n# 2",
+        "total = 0\nn = 1\nwhile n <= 4:\n    total += n\n    n += 1\nprint(total)   # 10"
+      ],
+      "fallback_questions": [
+        {
+          "question": "How many times does for i in range(4): print(i) run?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "Forever"
+          ],
+          "correct_index": 1,
+          "explanation": "range(4) produces four values: 0, 1, 2 and 3. The stop value is never included.",
+          "difficulty": "easy"
+        },
+        {
+          "question": "Which values does range(2, 5) produce?",
+          "options": [
+            "2, 3, 4",
+            "2, 3, 4, 5",
+            "0, 1, 2",
+            "1, 2, 3"
+          ],
+          "correct_index": 0,
+          "explanation": "The start value is included and the stop value is excluded, so you get 2, 3 and 4.",
+          "difficulty": "medium"
+        },
+        {
+          "question": "Why can a while loop run forever?",
+          "options": [
+            "Because the indentation is wrong",
+            "Because its condition never becomes False",
+            "Because while requires a range",
+            "Because print is missing"
+          ],
+          "correct_index": 1,
+          "explanation": "A while loop only stops when its condition turns False. If nothing in the body changes the condition, it repeats forever.",
+          "difficulty": "hard"
+        }
+      ],
+      "common_mistake": "Forgetting to change the condition variable inside a while loop, so the loop never finishes."
+    },
+    {
+      "name": "Functions",
+      "prerequisites": [
+        "Variables and Data Types",
+        "Conditionals (if/else)"
+      ],
+      "explanation": "A function is a named, reusable block of code. Define it with def name(parameters): and call it by writing name(arguments). A return statement sends a value back to the caller; without one, the function returns None. Variables created inside a function are local to that call, so changing one does not change a variable with the same name outside the function.",
+      "bengali_explanation": "ফাংশন হলো পুনরায় ব্যবহারযোগ্য কোডের একটি নাম। def দিয়ে সংজ্ঞায়িত করে এবং নাম লিখে কল করা হয়। return মান ফেরত দেয়; return না দিলে None ফেরত আসে। ফাংশনের ভেতরে তৈরি ভেরিয়েবল শুধু সেই কলের জন্য লোকাল, তাই বাইরের একই নামের ভেরিয়েবল পরিবর্তন হয় না।",
+      "examples": [
+        "def add(a, b):\n    return a + b\n\nprint(add(2, 3))   # 5",
+        "x = 10\ndef change(x):\n    x = x + 5\n    return x\n\nprint(change(x))   # 15\nprint(x)           # 10 — the outside x never changed"
+      ],
+      "fallback_questions": [
+        {
+          "question": "What does a function return if it has no return statement?",
+          "options": [
+            "0",
+            "None",
+            "False",
+            "An error"
+          ],
+          "correct_index": 1,
+          "explanation": "Python returns None by default when a function finishes without an explicit return statement.",
+          "difficulty": "easy"
+        },
+        {
+          "question": "What is printed by def double(x): return x * 2 followed by print(double(4))?",
+          "options": [
+            "4",
+            "6",
+            "8",
+            "None"
+          ],
+          "correct_index": 2,
+          "explanation": "The argument 4 is passed in, multiplied by 2 inside the function, and the result 8 is returned.",
+          "difficulty": "medium"
+        },
+        {
+          "question": "Inside a function, a variable with the same name as one outside is...",
+          "options": [
+            "The very same variable",
+            "A new local variable",
+            "A syntax error",
+            "Always a global variable"
+          ],
+          "correct_index": 1,
+          "explanation": "Assigning a name inside a function creates a local variable. It is separate from any variable with that name outside.",
+          "difficulty": "hard"
+        }
+      ],
+      "common_mistake": "Expecting a function to change a variable outside it - variables made inside a function are local to that call."
+    },
+    {
+      "name": "Lists",
+      "prerequisites": [
+        "Variables and Data Types",
+        "Loops (for/while)"
+      ],
+      "explanation": "A list is an ordered collection written in square brackets, for example [10, 20, 30]. Each item has a position called an index, starting at 0, so items[0] is the first item and items[-1] is the last. Lists are mutable: append() adds an item at the end, and assignment such as items[1] = 99 replaces an item. len(items) tells you how many items the list holds.",
+      "bengali_explanation": "লিস্ট হলো বর্গাকার বন্ধনীতে লেখা ক্রমানুসারের সংগ্রহ, যেমন [10, 20, 30]। প্রতিটি আইটেমের অবস্থানকে ইনডেক্স বলে এবং এটি ০ থেকে শুরু হয়; items[0] হলো প্রথম আইটেম, items[-1] হলো শেষ আইটেম। append() শেষে নতুন আইটেম যোগ করে, len() মোট সংখ্যা দেয় এবং items[1] = 99 দিয়ে আইটেম বদলানো যায়।",
+      "examples": [
+        "fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nprint(fruits)        # ['apple', 'banana', 'cherry']\nprint(fruits[0])     # apple",
+        "nums = [5, 2, 9]\nnums[1] = 7\nprint(len(nums))     # 3\nprint(nums[-1])      # 9"
+      ],
+      "fallback_questions": [
+        {
+          "question": "What is the index of the first item in a Python list?",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "Lists have no indices"
+          ],
+          "correct_index": 0,
+          "explanation": "Python indices start at 0, so the first item is list[0]. Index -1 refers to the last item.",
+          "difficulty": "easy"
+        },
+        {
+          "question": "After x = [1, 2] followed by x.append(3), what is x?",
+          "options": [
+            "[1, 2]",
+            "[1, 2, 3]",
+            "[1, 2, [3]]",
+            "An error"
+          ],
+          "correct_index": 1,
+          "explanation": "append() mutates the list by adding one item to the end, giving [1, 2, 3].",
+          "difficulty": "medium"
+        },
+        {
+          "question": "What does nums[-1] give when nums = [4, 5, 6]?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "An error"
+          ],
+          "correct_index": 2,
+          "explanation": "Negative indices count from the end, so -1 is the last item, 6.",
+          "difficulty": "hard"
+        }
+      ],
+      "common_mistake": "Thinking the first item is at index 1, or expecting append() to return a new list instead of changing the existing one."
+    }
+  ]
+}

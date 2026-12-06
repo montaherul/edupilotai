@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "message": "Can you explain what a variable is in Python and how I create one?",
+    "topic": "Variables and Data Types",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 2,
+    "message": "I'm confused about int, float and str. Can you walk me through the differences?",
+    "topic": "Variables and Data Types",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 3,
+    "message": "How do if and else statements work? Give me a simple example.",
+    "topic": "Conditionals (if/else)",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 4,
+    "message": "What is the difference between a for loop and a while loop?",
+    "topic": "Loops (for/while)",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 5,
+    "message": "Teach me how to define a function and use return in Python.",
+    "topic": "Functions",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 6,
+    "message": "Explain how lists work and what indexing means.",
+    "topic": "Lists",
+    "expected_intent": "learn",
+    "expected_agent": "tutor",
+    "check": "non_empty_reply"
+  },
+  {
+    "id": 7,
+    "message": "Give me a quiz on variables and data types.",
+    "topic": "Variables and Data Types",
+    "expected_intent": "quiz",
+    "expected_agent": "assessment",
+    "check": "quiz_5_valid"
+  },
+  {
+    "id": 8,
+    "message": "I want to test myself on if/else conditionals.",
+    "topic": "Conditionals (if/else)",
+    "expected_intent": "quiz",
+    "expected_agent": "assessment",
+    "check": "quiz_5_valid"
+  },
+  {
+    "id": 9,
+    "message": "Quiz me on for and while loops please.",
+    "topic": "Loops (for/while)",
+    "expected_intent": "quiz",
+    "expected_agent": "assessment",
+    "check": "quiz_5_valid"
+  },
+  {
+    "id": 10,
+    "message": "Can I practice functions with a short quiz?",
+    "topic": "Functions",
+    "expected_intent": "quiz",
+    "expected_agent": "assessment",
+    "check": "quiz_5_valid"
+  },
+  {
+    "id": 11,
+    "message": "submit",
+    "topic": "Variables and Data Types",
+    "expected_intent": "submit",
+    "expected_agent": "assessment",
+    "check": "graded_results"
+  },
+  {
+    "id": 12,
+    "message": "submit",
+    "topic": "Functions",
+    "expected_intent": "submit",
+    "expected_agent": "assessment",
+    "check": "graded_results"
+  },
+  {
+    "id": 13,
+    "message": "submit",
+    "topic": "Lists",
+    "expected_intent": "submit",
+    "expected_agent": "assessment",
+    "check": "graded_results"
+  },
+  {
+    "id": 14,
+    "message": "Show me my progress so far.",
+    "topic": "Variables and Data Types",
+    "expected_intent": "progress",
+    "expected_agent": "analysis",
+    "check": "mastery_present"
+  },
+  {
+    "id": 15,
+    "message": "What topics am I weak in right now?",
+    "topic": "Conditionals (if/else)",
+    "expected_intent": "progress",
+    "expected_agent": "analysis",
+    "check": "mastery_present"
+  },
+  {
+    "id": 16,
+    "message": "Can I see a report of my mastery?",
+    "topic": "Loops (for/while)",
+    "expected_intent": "progress",
+    "expected_agent": "analysis",
+    "check": "mastery_present"
+  },
+  {
+    "id": 17,
+    "message": "How am I doing overall? Show my progress report.",
+    "topic": "Functions",
+    "expected_intent": "progress",
+    "expected_agent": "analysis",
+    "check": "mastery_present"
+  },
+  {
+    "id": 18,
+    "message": "What next should I study?",
+    "topic": "Variables and Data Types",
+    "expected_intent": "plan",
+    "expected_agent": "planner",
+    "check": "recommendation_present"
+  },
+  {
+    "id": 19,
+    "message": "Recommend a study plan to help me improve.",
+    "topic": "Lists",
+    "expected_intent": "plan",
+    "expected_agent": "planner",
+    "check": "recommendation_present"
+  },
+  {
+    "id": 20,
+    "message": "Give me a plan for practising Python basics.",
+    "topic": "Functions",
+    "expected_intent": "plan",
+    "expected_agent": "planner",
+    "check": "recommendation_present"
+  }
+]

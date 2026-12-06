@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#0F766E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E8F4F2"
+textColor = "#12312E"
+linkColor = "#0F766E"
+font = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+paddingTop = "2rem"

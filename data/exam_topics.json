@@ -1,0 +1,403 @@
+{
+  "subject": "CSE-4877 Machine Learning and Data Mining (Theory) / CSE-4878 (Lab)",
+  "groups": [
+    "Midterm — Chapters 1–3",
+    "Final — Chapters 4–7"
+  ],
+  "topics": [
+    {
+      "id": "ch1",
+      "chapter": 1,
+      "name": "Ch 1 — Introduction to Data Mining",
+      "group": "Midterm — Chapters 1–3",
+      "summary": "What data mining is and why; kinds of data that can be mined; kinds of patterns; technologies used; targeted applications; major issues in data mining.",
+      "subtopics": [
+        "Definition of data mining and why it is needed",
+        "Kinds of data that can be mined (relational tables, warehouses, text, web, streams)",
+        "Kinds of patterns (association, classification, clustering, anomaly)",
+        "Technologies used (databases, data warehousing, OLAP, machine learning)",
+        "Targeted applications (retail, banking, healthcare, web)",
+        "Major issues in data mining (scalability, dimensionality, validity, interpretability)"
+      ],
+      "fallback_questions": [
+        {
+          "question": "What is data mining, and why do organisations use it?",
+          "options": [
+            "Extracting previously unknown, useful patterns from large data sets to support decisions",
+            "Sorting a database table alphabetically before printing it",
+            "Making a nightly backup copy of operational data",
+            "Replacing a database with a spreadsheet"
+          ],
+          "correct_index": 0,
+          "explanation": "Data mining applies algorithms to large data sets to discover implicit, previously unknown patterns; the aim is better decisions, not merely storage or sorting.",
+          "worked_solution": "Step 1: definition - data mining is the process of discovering interesting, previously unknown, implicit patterns from large data collections.\nStep 2: purpose - those patterns, such as which products are bought together, support prediction and better decisions.\nStep 3: compare the options - sorting, backing up and changing file format are storage or formatting tasks, not pattern discovery.\nAnswer: option 0.",
+          "numeric": false
+        },
+        {
+          "question": "Which set lists data types that data mining can work with?",
+          "options": [
+            "Only numeric columns in a CSV file",
+            "Relational tables, data warehouses, text, web logs, images and streams",
+            "Only handwritten notes",
+            "Only records produced by a single sensor"
+          ],
+          "correct_index": 1,
+          "explanation": "Mining is not limited to numeric tables; common mined data include relational data, warehouses, text, web clicks, images and streams.",
+          "worked_solution": "Step 1: list common mined data - relational tables, data warehouses, text documents, web logs, sensor streams and images.\nStep 2: check each option - only option 1 names this variety; the others impose false restrictions.\nAnswer: option 1.",
+          "numeric": false
+        },
+        {
+          "question": "A classifier scores 99% on its training data but fails on new students. Which major data-mining issue does this illustrate?",
+          "options": [
+            "Scalability",
+            "Pattern validity / overfitting",
+            "Data cleaning",
+            "High dimensionality"
+          ],
+          "correct_index": 1,
+          "explanation": "A pattern that fits the training sample but not new data is not valid; this overfitting problem is one of the major issues in data mining.",
+          "worked_solution": "Step 1: observe the symptom - excellent training score, weak score on new data.\nStep 2: match it to the issue list - major issues include scalability, dimensionality, integration and pattern validity; only validity/overfitting explains this gap.\nStep 3: conclude that the discovered pattern does not generalise.\nAnswer: option 1.",
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "chapter": 2,
+      "name": "Ch 2 — Getting to Know Your Data",
+      "group": "Midterm — Chapters 1–3",
+      "summary": "Attribute types (nominal, ordinal, numeric); five-number summary; outliers; histogram vs bar chart; QQ plot; similarity and dissimilarity; Euclidean and Manhattan distance matrices.",
+      "subtopics": [
+        "Attribute types: nominal, ordinal and numeric",
+        "Five-number summary: minimum, Q1, median, Q3, maximum",
+        "Outliers and the 1.5*IQR rule",
+        "Histogram (numeric bins) versus bar chart (categories)",
+        "QQ plot for checking a distribution",
+        "Similarity and dissimilarity measures",
+        "Euclidean and Manhattan distance matrices"
+      ],
+      "fallback_questions": [
+        {
+          "question": "For the sorted values 5, 7, 8, 10, 12, 15, 40, which statement about outliers is correct?",
+          "options": [
+            "Q1 = 7, Q3 = 15, IQR = 8, upper fence = 27, so 40 is an outlier",
+            "There is no outlier because the mean is about 11",
+            "5 is an outlier because it is the smallest value",
+            "IQR = 12, so both 5 and 40 are outliers"
+          ],
+          "correct_index": 0,
+          "explanation": "Using the 1.5*IQR rule, the upper fence is 27 and 40 lies above it, so 40 is an outlier while 5 is not.",
+          "worked_solution": "Step 1: n = 7 and the sorted data are 5, 7, 8, 10, 12, 15, 40.\nStep 2: median = 10; Q1 = median of the lower half (5, 7, 8) = 7; Q3 = median of the upper half (12, 15, 40) = 15.\nStep 3: IQR = Q3 - Q1 = 15 - 7 = 8.\nStep 4: upper fence = Q3 + 1.5*IQR = 15 + 12 = 27; lower fence = Q1 - 1.5*IQR = 7 - 12 = -5.\nStep 5: 40 > 27, so 40 is an outlier; 5 > -5, so 5 is not.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "For A(1, 2), B(4, 6) and C(5, 2), what is the Euclidean distance matrix in A, B, C order?",
+          "options": [
+            "[[0, 5, 4], [5, 0, sqrt(17)], [4, sqrt(17), 0]]",
+            "[[0, 7, 4], [7, 0, 5], [4, 5, 0]]",
+            "[[0, 5, 7], [5, 0, 4], [7, 4, 0]]",
+            "[[0, 4, 5], [4, 0, sqrt(17)], [5, sqrt(17), 0]]"
+          ],
+          "correct_index": 0,
+          "explanation": "Euclidean distance is sqrt((x1-x2)^2 + (y1-y2)^2); the matrix is symmetric with a zero diagonal.",
+          "worked_solution": "Step 1: d(p, q) = sqrt((x1 - x2)^2 + (y1 - y2)^2).\nStep 2: d(A, B) = sqrt((1-4)^2 + (2-6)^2) = sqrt(9 + 16) = sqrt(25) = 5.\nStep 3: d(A, C) = sqrt((1-5)^2 + (2-2)^2) = sqrt(16 + 0) = 4.\nStep 4: d(B, C) = sqrt((4-5)^2 + (6-2)^2) = sqrt(1 + 16) = sqrt(17), about 4.12.\nStep 5: diagonal entries are 0 and the matrix is symmetric, so in A, B, C order it is [[0, 5, 4], [5, 0, sqrt(17)], [4, sqrt(17), 0]].\nNote: option 1 is the Manhattan distance matrix, not the Euclidean one.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Which statement correctly distinguishes a histogram from a bar chart?",
+          "options": [
+            "A histogram bins one numeric variable into adjacent intervals; a bar chart compares categories with separated bars",
+            "A histogram compares categories; a bar chart shows numeric bins",
+            "Both are used only for QQ plots",
+            "A bar chart must always show a normal distribution"
+          ],
+          "correct_index": 0,
+          "explanation": "A histogram displays the distribution of one numeric attribute in touching bins; a bar chart displays categorical counts with gaps between bars.",
+          "worked_solution": "Step 1: a histogram groups a numeric attribute into contiguous bins; bar height is frequency and touching bars reveal the distribution shape.\nStep 2: a bar chart has one separate bar per categorical value; gaps show the categories are unrelated.\nStep 3: a QQ plot is a third tool: ordered data are plotted against theoretical quantiles to test a distribution.\nAnswer: option 0.",
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "chapter": 3,
+      "name": "Ch 3 — Normalization and Linear Regression",
+      "group": "Midterm — Chapters 1–3",
+      "summary": "Min-max normalization (0–1); linear regression step by step (mean, deviations, slope m, intercept b, prediction); error calculation.",
+      "subtopics": [
+        "Min-max normalization to the 0–1 range",
+        "Mean and deviation calculations",
+        "Slope m from sum of cross-products over sum of squared deviations",
+        "Intercept b and the fitted line y = mx + b",
+        "Prediction with the fitted line",
+        "Residual, absolute error and squared error"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Data values are 20, 30, 50 and 100. What is the min-max normalized value of 50 in the 0-1 range?",
+          "options": [
+            "0.375",
+            "0.5",
+            "0.3",
+            "0.625"
+          ],
+          "correct_index": 0,
+          "explanation": "Min-max normalization uses (v - min) / (max - min), so (50 - 20) / (100 - 20) = 0.375.",
+          "worked_solution": "Step 1: write the formula: v_new = (v - min) / (max - min).\nStep 2: find min = 20 and max = 100, so max - min = 80.\nStep 3: substitute v = 50: v_new = (50 - 20) / 80 = 30 / 80 = 0.375.\nStep 4: the value lies between 0 and 1, as required.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Fit a simple linear regression line to (1, 2), (2, 4), (3, 5) and (4, 7). What are m, b and the prediction at x = 5?",
+          "options": [
+            "m = 1.6, b = 0.5, y(5) = 8.5",
+            "m = 1.5, b = 1.0, y(5) = 8.5",
+            "m = 2.0, b = 0, y(5) = 10",
+            "m = 1.6, b = 0, y(5) = 8"
+          ],
+          "correct_index": 0,
+          "explanation": "The cross-product sum is 8 and the squared-deviation sum is 5, so m = 1.6 and b = 0.5.",
+          "worked_solution": "Step 1: mean of x = (1+2+3+4)/4 = 2.5; mean of y = (2+4+5+7)/4 = 4.5.\nStep 2: x deviations = -1.5, -0.5, 0.5, 1.5; y deviations = -2.5, -0.5, 0.5, 2.5.\nStep 3: sum of cross-products = (-1.5)(-2.5) + (-0.5)(-0.5) + (0.5)(0.5) + (1.5)(2.5) = 3.75 + 0.25 + 0.25 + 3.75 = 8.\nStep 4: sum of squared x deviations = 2.25 + 0.25 + 0.25 + 2.25 = 5, so m = 8/5 = 1.6.\nStep 5: b = mean(y) - m*mean(x) = 4.5 - 1.6*2.5 = 4.5 - 4 = 0.5, so the line is y = 1.6x + 0.5.\nStep 6: predict at x = 5: y = 1.6*5 + 0.5 = 8.5.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Using the fitted line y = 1.6x + 0.5, what is the prediction error for the data point (4, 7)?",
+          "options": [
+            "Predicted 6.9, residual y - yhat = +0.1, absolute error 0.1",
+            "Predicted 7.0, residual 0, no error",
+            "Predicted 6.4, residual +0.6",
+            "Predicted 8.5, residual -1.5"
+          ],
+          "correct_index": 0,
+          "explanation": "The prediction at x = 4 is 6.9, so the residual is 7 - 6.9 = +0.1.",
+          "worked_solution": "Step 1: yhat = 1.6*4 + 0.5 = 6.4 + 0.5 = 6.9.\nStep 2: residual e = y - yhat = 7 - 6.9 = +0.1.\nStep 3: absolute error = |e| = 0.1; squared error = e^2 = 0.01.\nAnswer: option 0.",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "chapter": 4,
+      "name": "Ch 4 — Data Warehouse and Regression",
+      "group": "Final — Chapters 4–7",
+      "summary": "Data warehouse concepts; data cube and OLAP operations; data warehouse design and usage; linear regression (single and multivariate).",
+      "subtopics": [
+        "Data warehouse concepts: subject-oriented, integrated, time-variant, nonvolatile",
+        "Data cube, dimensions and measures",
+        "OLAP operations: roll-up, drill-down, slice, dice and pivot",
+        "Data warehouse design (star and snowflake schemas) and usage for decisions",
+        "Single-variable linear regression",
+        "Multivariate linear regression and prediction"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Which OLAP operation moves from a summary to finer detail, for example from yearly to monthly sales?",
+          "options": [
+            "Drill-down",
+            "Roll-up",
+            "Slice",
+            "Pivot"
+          ],
+          "correct_index": 0,
+          "explanation": "Drill-down goes from aggregated summary to more detailed data; roll-up is the opposite, slice and dice filter the cube, and pivot rotates it.",
+          "worked_solution": "Step 1: identify the direction in the question - yearly to monthly means summary to detail.\nStep 2: match to OLAP operations - drill-down descends to finer detail; roll-up aggregates upward; slice fixes one dimension; dice selects a sub-cube; pivot rotates axes.\nStep 3: the described operation is drill-down.\nAnswer: option 0.",
+          "numeric": false
+        },
+        {
+          "question": "A multivariate regression model is y = 2 + 1.5*x1 - 0.5*x2. What is y when x1 = 4 and x2 = 6?",
+          "options": [
+            "5",
+            "8",
+            "11",
+            "3.5"
+          ],
+          "correct_index": 0,
+          "explanation": "Substitute the two predictors: 2 + 1.5*4 - 0.5*6 = 2 + 6 - 3 = 5.",
+          "worked_solution": "Step 1: write the model y = b0 + b1*x1 + b2*x2 with b0 = 2, b1 = 1.5, b2 = -0.5.\nStep 2: substitute x1 = 4: b1*x1 = 1.5*4 = 6.\nStep 3: substitute x2 = 6: b2*x2 = -0.5*6 = -3.\nStep 4: add the intercept: y = 2 + 6 + (-3) = 5.\nStep 5: the negative coefficient means y falls as x2 rises, which is consistent with the result.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Which description best defines a data warehouse?",
+          "options": [
+            "A subject-oriented, integrated, time-variant, nonvolatile collection of data that supports management decisions",
+            "A temporary cache used only during online transactions",
+            "An operational database optimised for fast inserts and updates",
+            "A single spreadsheet holding this month's sales"
+          ],
+          "correct_index": 0,
+          "explanation": "A data warehouse is subject-oriented, integrated, time-variant and nonvolatile, and is built for analytical querying rather than day-to-day transactions.",
+          "worked_solution": "Step 1: recall the four defining properties - subject-oriented, integrated, time-variant and nonvolatile.\nStep 2: note its purpose - supporting analysis and decision making from historical data.\nStep 3: compare with the other options - caches and operational OLTP systems serve transactions, and a spreadsheet is not an enterprise warehouse.\nAnswer: option 0.",
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "chapter": 5,
+      "name": "Ch 5 — Classification Basics",
+      "group": "Final — Chapters 4–7",
+      "summary": "Basic concepts; decision tree induction (entropy, information gain, ID3); Bayes classification (Naive Bayes); model evaluation and selection (confusion matrix, accuracy, precision, recall, F1, holdout and cross-validation).",
+      "subtopics": [
+        "Classification: training set, model and test set",
+        "Decision tree induction with entropy, information gain and ID3",
+        "Bayes theorem and Naive Bayes classification",
+        "Confusion matrix: TP, TN, FP, FN",
+        "Accuracy, precision, recall and F1",
+        "Model selection with holdout and cross-validation"
+      ],
+      "fallback_questions": [
+        {
+          "question": "A split divides 14 records (9 Yes, 5 No) into branch 1 with 6 Yes and 1 No and branch 2 with 3 Yes and 4 No. What is the information gain?",
+          "options": [
+            "About 0.151",
+            "About 0.940",
+            "About 0.788",
+            "About 0.592"
+          ],
+          "correct_index": 0,
+          "explanation": "Gain = entropy before the split minus the weighted entropy after the split, which is about 0.940 - 0.788 = 0.151.",
+          "worked_solution": "Step 1: Entropy(S) = -(9/14)log2(9/14) - (5/14)log2(5/14) = 0.409 + 0.530 = 0.940.\nStep 2: Entropy(branch 1) = -(6/7)log2(6/7) - (1/7)log2(1/7) = 0.191 + 0.401 = 0.592.\nStep 3: Entropy(branch 2) = -(3/7)log2(3/7) - (4/7)log2(4/7) = 0.524 + 0.461 = 0.985.\nStep 4: weighted entropy after split = (7/14)*0.592 + (7/14)*0.985 = 0.296 + 0.493 = 0.788.\nStep 5: Gain = 0.940 - 0.788 = about 0.151; ID3 chooses the attribute with the largest gain.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "A confusion matrix gives TP = 40, TN = 30, FP = 10 and FN = 20. What are precision, recall and F1?",
+          "options": [
+            "Precision 0.80, recall 0.67, F1 about 0.73",
+            "Precision 0.67, recall 0.80, F1 about 0.73",
+            "Precision 0.40, recall 0.30, F1 about 0.34",
+            "Precision 0.70, recall 0.70, F1 0.70"
+          ],
+          "correct_index": 0,
+          "explanation": "Precision = TP/(TP+FP) = 0.80, recall = TP/(TP+FN) = 0.67, and F1 is their harmonic mean, about 0.73.",
+          "worked_solution": "Step 1: Precision = TP/(TP + FP) = 40/(40 + 10) = 40/50 = 0.80.\nStep 2: Recall = TP/(TP + FN) = 40/(40 + 20) = 40/60 = 0.667.\nStep 3: F1 = 2*Precision*Recall/(Precision + Recall) = 2*0.80*0.667/(0.80 + 0.667) = 1.067/1.467 = 0.727.\nStep 4: for reference, accuracy = (TP + TN)/(TP + TN + FP + FN) = 70/100 = 0.70, but it is not requested here.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Given P(Yes) = 0.6, P(No) = 0.4, P(Rain|Yes) = 0.8 and P(Rain|No) = 0.3, what does Naive Bayes predict for a rainy day?",
+          "options": [
+            "Yes, because the unnormalised score 0.48 is larger than 0.12",
+            "No, because P(No) is smaller",
+            "Yes, because 0.8 is larger than 0.6",
+            "Cannot decide without more attributes"
+          ],
+          "correct_index": 0,
+          "explanation": "Compare the unnormalised posteriors: 0.6*0.8 = 0.48 for Yes versus 0.4*0.3 = 0.12 for No.",
+          "worked_solution": "Step 1: score(Yes) = P(Yes)*P(Rain|Yes) = 0.6*0.8 = 0.48.\nStep 2: score(No) = P(No)*P(Rain|No) = 0.4*0.3 = 0.12.\nStep 3: normalising evidence = 0.48 + 0.12 = 0.60, so P(Yes|Rain) = 0.48/0.60 = 0.8 and P(No|Rain) = 0.12/0.60 = 0.2.\nStep 4: since 0.48 > 0.12 (equivalently 0.8 > 0.2), Naive Bayes predicts Yes.\nAnswer: option 0.",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "chapter": 6,
+      "name": "Ch 6 — Classification Advanced",
+      "group": "Final — Chapters 4–7",
+      "summary": "Techniques to improve accuracy; ensemble methods (bagging, boosting, random forest); classification by backpropagation; support vector machines; lazy learners (k-NN); other classification methods.",
+      "subtopics": [
+        "Techniques to improve classifier accuracy",
+        "Bagging: bootstrap aggregating to reduce variance",
+        "Boosting: sequential reweighting to reduce bias",
+        "Random forest: many trees with random feature subsets",
+        "Backpropagation for neural-network classification",
+        "Support vector machines and maximum margin",
+        "Lazy learners: k-nearest neighbours and distance voting",
+        "Other classification methods"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Training points are A(1, 1) = Red, B(3, 3) = Blue and C(2, 2) = Red. With k = 2 and query Q(2, 1), what does k-NN predict?",
+          "options": [
+            "Red, because the two nearest neighbours A and C are both at distance 1",
+            "Blue, because B is the farthest point",
+            "Red, because all three points are Red",
+            "Blue, because the average of the coordinates is closer to B"
+          ],
+          "correct_index": 0,
+          "explanation": "Euclidean distances are d(A,Q) = 1, d(C,Q) = 1 and d(B,Q) = sqrt(5), so the two nearest neighbours are both Red.",
+          "worked_solution": "Step 1: d(A, Q) = sqrt((1-2)^2 + (1-1)^2) = sqrt(1 + 0) = 1.\nStep 2: d(C, Q) = sqrt((2-2)^2 + (2-1)^2) = sqrt(0 + 1) = 1.\nStep 3: d(B, Q) = sqrt((3-2)^2 + (3-1)^2) = sqrt(1 + 4) = sqrt(5), about 2.24.\nStep 4: sort distances: A = 1, C = 1, B = 2.24; the k = 2 nearest are A and C, labelled Red and Red.\nStep 5: majority vote gives Red.\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Which ensemble technique trains several models on bootstrap samples and then averages or votes their predictions to reduce variance?",
+          "options": [
+            "Bagging",
+            "Boosting",
+            "Backpropagation",
+            "A single unpruned tree"
+          ],
+          "correct_index": 0,
+          "explanation": "Bagging means bootstrap aggregating: sample with replacement, train one model per sample, then average or vote to reduce variance.",
+          "worked_solution": "Step 1: read the clues - bootstrap samples plus averaging/voting means variance reduction by aggregation.\nStep 2: bagging (bootstrap aggregating) matches exactly; random forest is bagging applied to trees with random feature subsets.\nStep 3: boosting trains models sequentially and reweights hard cases, mainly reducing bias; backpropagation updates neural-network weights; a single tree is not an ensemble.\nAnswer: option 0.",
+          "numeric": false
+        },
+        {
+          "question": "What is the defining property of a lazy learner such as k-NN?",
+          "options": [
+            "It stores the training data and does its computation only when a new case must be classified",
+            "It fits one global model during training and then discards the data",
+            "It always adjusts weights by gradient descent",
+            "It finds a maximum-margin separating hyperplane"
+          ],
+          "correct_index": 0,
+          "explanation": "Lazy learners defer all work until prediction time: k-NN simply stores labelled examples and computes distances for the query.",
+          "worked_solution": "Step 1: define a lazy learner - no general model is built up front; the training examples are stored.\nStep 2: at prediction time, compute distances from the query to stored points, pick the k nearest and vote.\nStep 3: contrast with eager methods - backpropagation adjusts weights during training, and an SVM learns a maximum-margin hyperplane during training.\nAnswer: option 0.",
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "chapter": 7,
+      "name": "Ch 7 — Cluster Analysis",
+      "group": "Final — Chapters 4–7",
+      "summary": "Basic concepts; partitioning methods (k-means, step by step); hierarchical methods; density-based methods (DBSCAN idea).",
+      "subtopics": [
+        "Clustering basics: similarity within and between groups",
+        "Partitioning methods and k-means, step by step",
+        "Choosing k and updating centroids",
+        "Hierarchical (agglomerative and divisive) methods and dendrograms",
+        "Density-based methods: the DBSCAN idea of core, border and noise points"
+      ],
+      "fallback_questions": [
+        {
+          "question": "Points are A(1, 1), B(1, 3), C(8, 8) and D(9, 8). With k = 2 and initial centroids c1 = (1, 1), c2 = (8, 8), what are the centroids after the first k-means iteration?",
+          "options": [
+            "c1 = (1, 2), c2 = (8.5, 8)",
+            "c1 = (1, 1), c2 = (8, 8)",
+            "c1 = (1, 3), c2 = (9, 8)",
+            "c1 = (1, 2), c2 = (8, 8)"
+          ],
+          "correct_index": 0,
+          "explanation": "A and B join c1 and C and D join c2; averaging each cluster gives (1, 2) and (8.5, 8).",
+          "worked_solution": "Step 1: start with c1 = (1, 1) and c2 = (8, 8).\nStep 2: assign each point to the nearer centroid. A: d(c1) = 0, d(c2) = sqrt(98) = 9.90, so c1. B: d(c1) = 2, d(c2) = sqrt(74) = 8.60, so c1. C: d(c1) = 9.90, d(c2) = 0, so c2. D: d(c1) = sqrt(113) = 10.63, d(c2) = 1, so c2.\nStep 3: clusters are {A, B} and {C, D}.\nStep 4: recompute c1 = ((1+1)/2, (1+3)/2) = (1, 2).\nStep 5: recompute c2 = ((8+9)/2, (8+8)/2) = (8.5, 8).\nAnswer: option 0.",
+          "numeric": true
+        },
+        {
+          "question": "Which clustering method builds a tree of nested clusters and does not require k to be fixed in advance?",
+          "options": [
+            "Hierarchical clustering",
+            "k-means",
+            "DBSCAN",
+            "Naive Bayes"
+          ],
+          "correct_index": 0,
+          "explanation": "Hierarchical methods produce a dendrogram of nested clusters, so the number of clusters can be chosen by cutting the tree.",
+          "worked_solution": "Step 1: read the clue - a tree of nested clusters is a dendrogram.\nStep 2: hierarchical agglomerative clustering starts with singletons and merges the closest pairs until one cluster remains; divisive clustering splits in the opposite direction.\nStep 3: k-means needs k fixed and produces flat partitions; DBSCAN is density-based; Naive Bayes is a classifier, not a clusterer.\nAnswer: option 0.",
+          "numeric": false
+        },
+        {
+          "question": "In DBSCAN, what makes a point a core point?",
+          "options": [
+            "It has at least MinPts points, including itself, within radius Eps",
+            "It is closest to the overall mean of the data",
+            "It is labelled by a decision tree",
+            "It lies exactly on a centroid after the first iteration"
+          ],
+          "correct_index": 0,
+          "explanation": "A core point has at least MinPts neighbours inside an Eps-radius neighbourhood; points near a core point but lacking that density are border points, and the rest are noise.",
+          "worked_solution": "Step 1: recall the DBSCAN definitions - neighbourhood N_Eps(p) contains all points within radius Eps, including p itself.\nStep 2: core point - |N_Eps(p)| >= MinPts.\nStep 3: border point - fewer than MinPts neighbours but inside a core point's neighbourhood; noise point - neither core nor border.\nStep 4: only option 0 states the core-point rule.\nAnswer: option 0.",
+          "numeric": false
+        }
+      ]
+    }
+  ]
+}
